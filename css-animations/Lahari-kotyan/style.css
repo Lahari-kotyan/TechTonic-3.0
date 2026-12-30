@@ -1,0 +1,416 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #070914;
+    --primary: #8b5cf6;
+    --secondary: #22d3ee;
+    --accent: #c084fc;
+    --text: #f4f2ff;
+    --muted: #8589a7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.universe {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 43%, #25204a 0%, transparent 32%),
+        radial-gradient(ellipse at 15% 80%, #101b39 0%, transparent 35%),
+        radial-gradient(ellipse at 85% 15%, #20143a 0%, transparent 30%),
+        #070914;
+}
+
+.universe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(1px 1px at 30% 70%, white 99%, transparent),
+        radial-gradient(2px 2px at 75% 30%, white 99%, transparent),
+        radial-gradient(1px 1px at 90% 80%, white 99%, transparent),
+        radial-gradient(1px 1px at 55% 12%, white 99%, transparent),
+        radial-gradient(2px 2px at 18% 45%, white 99%, transparent);
+    background-size: 220px 220px;
+    animation: starDrift 18s linear infinite;
+}
+
+.loader-experience {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 650px);
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 24px;
+}
+
+.reactor {
+    width: 290px;
+    height: 290px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+.energy-field {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(35px);
+    opacity: 0.35;
+    animation: energyPulse 3s ease-in-out infinite alternate;
+}
+
+.field-one {
+    width: 160px;
+    height: 160px;
+    background: var(--primary);
+}
+
+.field-two {
+    width: 120px;
+    height: 120px;
+    background: var(--secondary);
+    animation-delay: 1s;
+}
+
+.field-three {
+    width: 80px;
+    height: 80px;
+    background: var(--accent);
+    animation-delay: 2s;
+}
+
+.reactor-ring {
+    position: absolute;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 15px rgba(139, 92, 246, 0.12),
+        inset 0 0 15px rgba(139, 92, 246, 0.08);
+    will-change: transform;
+}
+
+.ring-outer {
+    width: 260px;
+    height: 130px;
+    transform: rotate(-35deg);
+    border-color: rgba(34, 211, 238, 0.55);
+    animation: orbitOuter 7s linear infinite;
+}
+
+.ring-middle {
+    width: 220px;
+    height: 110px;
+    transform: rotate(55deg);
+    border-color: rgba(192, 132, 252, 0.65);
+    animation: orbitMiddle 5s linear infinite;
+}
+
+.ring-inner {
+    width: 175px;
+    height: 175px;
+    border-color: rgba(139, 92, 246, 0.7);
+    border-style: dashed;
+    animation: orbitInner 12s linear infinite;
+}
+
+.energy-particle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--secondary);
+    box-shadow:
+        0 0 10px var(--secondary),
+        0 0 25px var(--secondary);
+}
+
+.energy-particle:nth-child(1) {
+    top: -5px;
+    left: 50%;
+}
+
+.energy-particle:nth-child(2) {
+    bottom: -5px;
+    right: 25%;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.core-aura {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(192, 132, 252, 0.5);
+    box-shadow:
+        0 0 35px rgba(139, 92, 246, 0.35),
+        inset 0 0 25px rgba(34, 211, 238, 0.2);
+    animation: coreAura 2s ease-in-out infinite alternate;
+}
+
+.quantum-core {
+    width: 65px;
+    height: 65px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22d3ee, #8b5cf6, #c084fc);
+    box-shadow:
+        0 0 20px rgba(34, 211, 238, 0.8),
+        0 0 50px rgba(139, 92, 246, 0.7),
+        0 0 90px rgba(192, 132, 252, 0.35);
+    animation: coreFloat 2.5s ease-in-out infinite;
+}
+
+.core-inner {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #a5f3fc 30%, #8b5cf6 75%);
+    box-shadow: inset -5px -5px 15px rgba(30, 27, 75, 0.6);
+}
+
+.core-pulse {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border: 1px solid rgba(34, 211, 238, 0.7);
+    border-radius: 50%;
+    animation: pulseWave 2.2s ease-out infinite;
+}
+
+.loader-information {
+    margin-top: 55px;
+    text-align: center;
+    width: 100%;
+}
+
+.system-label {
+    color: var(--secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(27px, 6vw, 42px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.loading-description {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.loading-indicator {
+    width: 220px;
+    height: 3px;
+    margin: 28px auto 17px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.loading-indicator span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    box-shadow: 0 0 12px var(--secondary);
+    animation: loadingBar 2s ease-in-out infinite;
+}
+
+.loading-status {
+    color: #aaa5cb;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.status-dots {
+    color: var(--secondary);
+    animation: dots 1.2s steps(4, end) infinite;
+}
+
+.corner-decoration {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(170, 165, 203, 0.5);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes orbitOuter {
+    from {
+        transform: rotate(-35deg) rotate(0deg);
+    }
+    to {
+        transform: rotate(-35deg) rotate(360deg);
+    }
+}
+
+@keyframes orbitMiddle {
+    from {
+        transform: rotate(55deg) rotate(0deg);
+    }
+    to {
+        transform: rotate(55deg) rotate(-360deg);
+    }
+}
+
+@keyframes orbitInner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes coreFloat {
+    0%, 100% {
+        transform: scale(0.94);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes coreAura {
+    from {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes pulseWave {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes energyPulse {
+    from {
+        transform: scale(0.8);
+        opacity: 0.2;
+    }
+    to {
+        transform: scale(1.2);
+        opacity: 0.45;
+    }
+}
+
+@keyframes loadingBar {
+    0% {
+        transform: translateX(-110%);
+    }
+    100% {
+        transform: translateX(280%);
+    }
+}
+
+@keyframes dots {
+    0% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes starDrift {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-220px);
+    }
+}
+
+@media (max-width: 480px) {
+    .loader-experience {
+        min-height: 560px;
+        padding: 30px 16px;
+    }
+
+    .reactor {
+        transform: scale(0.85);
+    }
+
+    .loader-information {
+        margin-top: 25px;
+    }
+
+    h1 {
+        letter-spacing: 3px;
+    }
+
+    .corner-decoration {
+        left: 15px;
+        right: 15px;
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
